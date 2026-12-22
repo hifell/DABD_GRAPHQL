@@ -4,7 +4,7 @@ from typing import List
 
 from app.graphql.types import (
     ApplicationType, ApplicationDetailType, ApplicantSkillType,
-    ApplyJobResponse, ApplicationStatusResponse
+    ApplyJobResponse, ApplicationStatusResponse, ProjectType, CertificateType
 )
 from app.database import SessionLocal
 from app.models import User, UserRole, Application, Job, JobStatus, UserSkill, Company, Certificate, Project
@@ -100,20 +100,22 @@ def serialize_application_detail(app: Application) -> ApplicationDetailType:
             for s in user.skills
         ] if user else [],
         projects=[
-            {
-                "project_name": p.project_name,
-                "description": p.description,
-                "link": p.link
-            }
+            ProjectType(
+                id=p.id,
+                project_name=p.project_name,
+                description=p.description,
+                link=p.link
+            )
             for p in user.projects
         ] if user else [],
         certificates=[
-            {
-                "certificate_name": c.certificate_name,
-                "issuer": c.issuer,
-                "issue_date": c.issue_date if c.issue_date else "",
-                "skill_name": c.skill.skill_name if c.skill else None
-            }
+            CertificateType(
+                id=c.id,
+                certificate_name=c.certificate_name,
+                issuer=c.issuer,
+                issue_date=c.issue_date if c.issue_date else "",
+                skill_name=c.skill.skill_name if c.skill else None
+            )
             for c in user.certificates
         ] if user else []
     )

@@ -136,8 +136,8 @@ export default function ApplicantDashboard() {
       );
 
       setProjects(
-        (profile.projects || []).map((p: any, idx: number) => ({
-          id: idx + 1,
+        (profile.projects || []).map((p: any) => ({
+          id: p.id,
           project_name: p.projectName,
           description: p.description,
           link: p.link || "",
@@ -146,8 +146,8 @@ export default function ApplicantDashboard() {
       );
 
       setCertificates(
-        (profile.certificates || []).map((c: any, idx: number) => ({
-          id: idx + 1,
+        (profile.certificates || []).map((c: any) => ({
+          id: c.id,
           certificate_name: c.certificateName,
           issuer: c.issuer,
           issue_date: c.issueDate,
@@ -288,7 +288,7 @@ export default function ApplicantDashboard() {
       setProjects([
         ...projects,
         {
-          id: Date.now(),
+          id: result.addProject.project.id,
           project_name: newProject.nama,
           description: newProject.deskripsi,
           link: newProject.link,
@@ -344,7 +344,7 @@ export default function ApplicantDashboard() {
       setCertificates([
         ...certificates,
         {
-          id: Date.now(),
+          id: result.addCertificate.certificate.id,
           certificate_name: newCertificate.nama,
           issuer: newCertificate.penerbit,
           issue_date: newCertificate.tanggalTerbit,

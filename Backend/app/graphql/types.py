@@ -139,6 +139,7 @@ class ApplicationDetailType:
 
 @strawberry.type
 class ProjectType:
+    id: int
     project_name: str
     description: str
     link: Optional[str]
@@ -146,6 +147,7 @@ class ProjectType:
 
 @strawberry.type
 class CertificateType:
+    id: int
     certificate_name: str
     issuer: str
     issue_date: str

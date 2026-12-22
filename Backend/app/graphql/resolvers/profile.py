@@ -10,7 +10,7 @@ from app.graphql.types import (
     ProjectType, ProjectInput, ProjectResponse,
     CertificateType, CertificateInput, CertificateResponse,
     SoftSkillType, SoftSkillInput,
-    CVType, CVUploadResponse, MessageResponse, UserBasicType, Role
+    CVType, CVUploadResponse, MessageResponse, UserBasicType, ApplicationBasicType, Role
 )
 from app.database import SessionLocal
 from app.models import User, UserRole, UserSkill, Project, ProjectSkill, Certificate, SoftSkill, CV
@@ -52,15 +52,15 @@ class ProfileQuery:
             user = db.query(User).filter(User.id == user.id).first()
 
             applications = [
-                {
-                    "id": app.id,
-                    "job_id": app.job_id,
-                    "job_title": app.job.job_title if app.job else "-",
-                    "company_name": app.job.company.company_name if app.job and app.job.company else "-",
-                    "status": app.status.value if hasattr(app.status, "value") else str(app.status),
-                    "matching_score": app.matching_score,
-                    "applied_at": app.applied_at.isoformat() if app.applied_at else None,
-                }
+                ApplicationBasicType(
+                    id=app.id,
+                    job_id=app.job_id,
+                    job_title=app.job.job_title if app.job else "-",
+                    company_name=app.job.company.company_name if app.job and app.job.company else "-",
+                    status=app.status.value if hasattr(app.status, "value") else str(app.status),
+                    matching_score=app.matching_score,
+                    applied_at=app.applied_at.isoformat() if app.applied_at else None,
+                )
                 for app in user.applications
             ]
 
@@ -94,6 +94,7 @@ class ProfileQuery:
                 ],
                 projects=[
                     ProjectType(
+                        id=p.id,
                         project_name=p.project_name,
                         description=p.description,
                         link=p.link
@@ -102,6 +103,7 @@ class ProfileQuery:
                 ],
                 certificates=[
                     CertificateType(
+                        id=c.id,
                         certificate_name=c.certificate_name,
                         issuer=c.issuer,
                         issue_date=c.issue_date if c.issue_date else "",
@@ -162,6 +164,7 @@ class ProfileQuery:
 
             return [
                 ProjectType(
+                    id=p.id,
                     project_name=p.project_name,
                     description=p.description,
                     link=p.link
@@ -184,6 +187,7 @@ class ProfileQuery:
 
             return [
                 CertificateType(
+                    id=c.id,
                     certificate_name=c.certificate_name,
                     issuer=c.issuer,
                     issue_date=c.issue_date if c.issue_date else "",
@@ -282,6 +286,7 @@ class ProfileMutation:
             return ProjectResponse(
                 message="Project berhasil ditambahkan",
                 project=ProjectType(
+                    id=project.id,
                     project_name=project.project_name,
                     description=project.description,
                     link=project.link
@@ -335,6 +340,7 @@ class ProfileMutation:
             return CertificateResponse(
                 message="Sertifikat berhasil ditambahkan",
                 certificate=CertificateType(
+                    id=cert.id,
                     certificate_name=cert.certificate_name,
                     issuer=cert.issuer,
                     issue_date=cert.issue_date if cert.issue_date else "",

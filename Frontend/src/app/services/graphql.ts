@@ -337,11 +337,13 @@ export const GET_PROFILE_OVERVIEW = gql`
         level
       }
       projects {
+        id
         projectName
         description
         link
       }
       certificates {
+        id
         certificateName
         issuer
         issueDate
@@ -408,6 +410,7 @@ export const ADD_PROJECT = gql`
     addProject(input: $input) {
       message
       project {
+        id
         projectName
         description
         link
@@ -430,6 +433,7 @@ export const ADD_CERTIFICATE = gql`
     addCertificate(input: $input) {
       message
       certificate {
+        id
         certificateName
         issuer
         issueDate
