@@ -1,16 +1,16 @@
 # Graph Report - DABD_GRAPHQL  (2026-12-22)
 
 ## Corpus Check
-- 182 files · ~60,570 words
+- 184 files · ~61,436 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1465 nodes · 2897 edges · 177 communities (82 shown, 95 thin omitted)
-- Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 216 edges (avg confidence: 0.53)
+- 1492 nodes · 2972 edges · 180 communities (82 shown, 98 thin omitted)
+- Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 222 edges (avg confidence: 0.53)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `eaddd3bc`
+- Built from commit: `5c697b05`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -175,18 +175,21 @@
 - tailwind-merge
 - tw-animate-css
 - vaul
+- demo.sh
+- @mui/icons-material
+- @radix-ui/react-checkbox
 
 ## God Nodes (most connected - your core abstractions)
 1. `cn()` - 223 edges
 2. `cn()` - 223 edges
 3. `User` - 57 edges
-4. `ProfileMutation` - 37 edges
-5. `ProfileQuery` - 33 edges
+4. `ProfileMutation` - 38 edges
+5. `ProfileQuery` - 34 edges
 6. `AdminMutation` - 23 edges
-7. `JobsQuery` - 22 edges
-8. `ApplicationsQuery` - 21 edges
-9. `AuthMutation` - 21 edges
-10. `MessageResponse` - 21 edges
+7. `ApplicationsQuery` - 23 edges
+8. `ApplicationsMutation` - 22 edges
+9. `JobsQuery` - 22 edges
+10. `AuthMutation` - 21 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `AdminQuery` --uses--> `MessageResponse`  [INFERRED]
@@ -203,15 +206,15 @@
 ## Import Cycles
 - None detected.
 
-## Communities (177 total, 95 thin omitted)
+## Communities (180 total, 98 thin omitted)
 
 ### Community 0 - "CLAUDE.md"
 Cohesion: 0.05
-Nodes (44): AccordionContent(), AccordionItem(), AccordionTrigger(), Avatar(), AvatarFallback(), AvatarImage(), BreadcrumbEllipsis(), BreadcrumbItem() (+36 more)
+Nodes (48): AccordionContent(), AccordionItem(), AccordionTrigger(), Avatar(), AvatarFallback(), AvatarImage(), BreadcrumbEllipsis(), BreadcrumbItem() (+40 more)
 
 ### Community 1 - "cn"
 Cohesion: 0.06
-Nodes (41): AccordionContent(), AccordionItem(), AccordionTrigger(), Avatar(), AvatarFallback(), AvatarImage(), BreadcrumbEllipsis(), BreadcrumbItem() (+33 more)
+Nodes (42): Avatar(), AvatarFallback(), AvatarImage(), BreadcrumbEllipsis(), BreadcrumbItem(), BreadcrumbLink(), BreadcrumbList(), BreadcrumbPage() (+34 more)
 
 ### Community 2 - "Frontend/src/app/components/ui/sidebar.tsx"
 Cohesion: 0.05
@@ -222,8 +225,8 @@ Cohesion: 0.05
 Nodes (41): Separator(), Sheet(), SheetContent(), SheetDescription(), SheetFooter(), SheetHeader(), SheetOverlay(), SheetTitle() (+33 more)
 
 ### Community 4 - "types.py"
-Cohesion: 0.15
-Nodes (29): get_current_user(), ProfileMutation, ProfileQuery, Info, require_user_role(), ApplicationBasicType, ApplicationStatus, CertificateInput (+21 more)
+Cohesion: 0.14
+Nodes (32): get_current_user(), ProfileMutation, ProfileQuery, Info, require_user_role(), ApplicationBasicType, ApplicationStatus, CertificateInput (+24 more)
 
 ### Community 5 - "src/app/routes.tsx"
 Cohesion: 0.11
@@ -234,16 +237,16 @@ Cohesion: 0.06
 Nodes (32): 1.1 REST API: Fixed Endpoint Structure, 1.2 GraphQL: Selective Field Retrieval, 1.3 Analisis Aplikasi Nyata, 1. Pola Pengambilan Data (Data Fetching), 1. Pola Pengambilan Data (Data Fetching), 2.1 REST API: N+1 Request Problem, 2.2 GraphQL: Single Endpoint untuk Semua, 2.3 Perbandingan Request Count (+24 more)
 
 ### Community 7 - "ApplicationsQuery"
-Cohesion: 0.18
-Nodes (24): ApplicationType, ApplicationsMutation, ApplicationsQuery, get_current_user(), Application, Info, require_role(), serialize_application() (+16 more)
+Cohesion: 0.21
+Nodes (19): ApplicationType, ApplicationsMutation, ApplicationsQuery, get_current_user(), Application, Info, require_role(), serialize_application() (+11 more)
 
 ### Community 8 - "Frontend/package.json"
 Cohesion: 0.07
 Nodes (29): devDependencies, tailwindcss, @tailwindcss/vite, vite, @vitejs/plugin-react, react, react-dom, tailwindcss (+21 more)
 
 ### Community 9 - "AuthMutation"
-Cohesion: 0.15
-Nodes (23): AuthMutation, AuthQuery, get_current_user_id(), get_current_user_role(), Info, user_to_graphql(), CompanyType, LoginInput (+15 more)
+Cohesion: 0.16
+Nodes (22): AuthMutation, AuthQuery, get_current_user_id(), get_current_user_role(), Info, user_to_graphql(), CompanyType, LoginInput (+14 more)
 
 ### Community 10 - "AdminMutation"
 Cohesion: 0.24
@@ -255,43 +258,39 @@ Nodes (24): adminApi, Application, applicationsApi, authApi, CompanyForAdmin, ge
 
 ### Community 12 - "dependencies"
 Cohesion: 0.07
-Nodes (27): dependencies, clsx, @emotion/react, @mui/material, @radix-ui/react-checkbox, @radix-ui/react-dialog, @radix-ui/react-dropdown-menu, @radix-ui/react-popover (+19 more)
+Nodes (27): dependencies, clsx, @emotion/react, @mui/icons-material, @mui/material, @radix-ui/react-dialog, @radix-ui/react-dropdown-menu, @radix-ui/react-popover (+19 more)
 
 ### Community 13 - "Frontend/src/app/components/ui/alert-dialog.tsx"
-Cohesion: 0.10
-Nodes (18): AlertDialogAction(), AlertDialogCancel(), AlertDialogContent(), AlertDialogDescription(), AlertDialogFooter(), AlertDialogHeader(), AlertDialogOverlay(), AlertDialogTitle() (+10 more)
+Cohesion: 0.09
+Nodes (19): AlertDialogAction(), AlertDialogCancel(), AlertDialogContent(), AlertDialogDescription(), AlertDialogFooter(), AlertDialogHeader(), AlertDialogOverlay(), AlertDialogTitle() (+11 more)
 
 ### Community 14 - "src/app/components/ui/alert-dialog.tsx"
 Cohesion: 0.10
 Nodes (18): AlertDialogAction(), AlertDialogCancel(), AlertDialogContent(), AlertDialogDescription(), AlertDialogFooter(), AlertDialogHeader(), AlertDialogOverlay(), AlertDialogTitle() (+10 more)
 
 ### Community 15 - "JobsQuery"
-Cohesion: 0.22
-Nodes (18): get_current_user(), job_to_graphql(), JobsMutation, JobsQuery, Info, Job, require_role(), CompanyJobsResponse (+10 more)
+Cohesion: 0.18
+Nodes (22): get_current_user(), job_to_graphql(), JobsMutation, JobsQuery, Info, Job, require_role(), CompanyJobsResponse (+14 more)
 
 ### Community 16 - "graphql.ts"
-Cohesion: 0.12
-Nodes (20): ADD_SOFT_SKILL, ApplicationType, CvUploadResponse, GET_MY_SKILLS, GET_PENDING_COMPANIES, GET_PENDING_JOBS, GET_USERS, LOCK_USER (+12 more)
+Cohesion: 0.15
+Nodes (14): ADD_SOFT_SKILL, ApplicationType, client, CLOSE_JOB, CvUploadResponse, GET_MY_COMPANY_JOBS, GET_MY_SKILLS, graphqlMutation() (+6 more)
 
 ### Community 17 - "User"
-Cohesion: 0.21
-Nodes (23): SoftSkill, User, add_certificate(), add_project(), add_soft_skill(), add_user_skill(), delete_certificate(), delete_project() (+15 more)
+Cohesion: 0.18
+Nodes (26): SoftSkill, User, me(), me_company(), user_to_dict(), add_certificate(), add_project(), add_soft_skill() (+18 more)
 
 ### Community 18 - "Frontend/src/app/pages/ApplicantDashboard.tsx"
-Cohesion: 0.11
-Nodes (21): Badge(), badgeVariants, Tabs(), TabsContent(), TabsList(), TabsTrigger(), ApplicantDashboard(), Application (+13 more)
-
-### Community 19 - "Frontend/src/app/components/ui/utils.ts"
-Cohesion: 0.08
-Nodes (9): Checkbox(), HoverCardContent(), PopoverContent(), Progress(), ResizableHandle(), ResizablePanelGroup(), Slider(), Switch() (+1 more)
+Cohesion: 0.12
+Nodes (16): Slider(), ApplicantDashboard(), Application, Certificate, Project, Skill, ADD_CERTIFICATE, ADD_PROJECT (+8 more)
 
 ### Community 20 - "src/app/components/ui/utils.ts"
-Cohesion: 0.08
-Nodes (9): Checkbox(), HoverCardContent(), PopoverContent(), Progress(), ResizableHandle(), ResizablePanelGroup(), Slider(), Switch() (+1 more)
+Cohesion: 0.07
+Nodes (13): Alert(), AlertDescription(), AlertTitle(), alertVariants, Checkbox(), HoverCardContent(), PopoverContent(), Progress() (+5 more)
 
 ### Community 21 - "schemas.py"
-Cohesion: 0.17
-Nodes (20): login(), ApplicantCertificateDetail, ApplicantProjectDetail, ApplicantSkillDetail, ApplicationOut, CertificateCreate, Config, JobApplicantDetailResponse (+12 more)
+Cohesion: 0.15
+Nodes (23): login(), Session, register_company(), register_user(), ApplicantCertificateDetail, ApplicantProjectDetail, ApplicantSkillDetail, ApplicationOut (+15 more)
 
 ### Community 22 - "Frontend/src/app/components/ui/command.tsx"
 Cohesion: 0.12
@@ -302,8 +301,8 @@ Cohesion: 0.12
 Nodes (14): Command(), CommandGroup(), CommandInput(), CommandItem(), CommandList(), CommandSeparator(), CommandShortcut(), Dialog() (+6 more)
 
 ### Community 24 - "database.py"
-Cohesion: 0.17
-Nodes (15): get_db(), get_context(), init_database(), startup_event(), get_current_user(), Session, require_role(), create_skill() (+7 more)
+Cohesion: 0.21
+Nodes (10): get_db(), get_context(), get_or_create_user(), init_database(), Session, startup_event(), get_current_user(), Session (+2 more)
 
 ### Community 25 - "schema.py"
 Cohesion: 0.28
@@ -326,8 +325,8 @@ Cohesion: 0.23
 Nodes (12): AdminNavbar(), Navbar(), AddJobPage(), CompanyDashboard(), clearAuth(), CREATE_JOB, GET_SKILLS, graphqlRequest() (+4 more)
 
 ### Community 30 - "graphqlMutation"
-Cohesion: 0.17
-Nodes (9): Footer(), SelectionStatus, client, CLOSE_JOB, GET_APPLICATION_DETAIL, GET_CANDIDATES, GET_MY_COMPANY_JOBS, graphqlMutation() (+1 more)
+Cohesion: 0.22
+Nodes (23): Path, _admin_pending(), _admin_users(), _apply_job(), _daftar_pelamar(), _detail_lowongan(), _detail_pelamar(), _kelola_lowongan() (+15 more)
 
 ### Community 31 - "Frontend/src/app/components/ui/context-menu.tsx"
 Cohesion: 0.12
@@ -350,16 +349,16 @@ Cohesion: 0.12
 Nodes (9): ContextMenuCheckboxItem(), ContextMenuContent(), ContextMenuItem(), ContextMenuLabel(), ContextMenuRadioItem(), ContextMenuSeparator(), ContextMenuShortcut(), ContextMenuSubContent() (+1 more)
 
 ### Community 36 - "routes/applications.py"
-Cohesion: 0.25
-Nodes (13): apply_job(), get_application_detail(), my_applications(), Application, Session, ranked_candidates(), Serialize application with full applicant profile details, serialize_application() (+5 more)
+Cohesion: 0.38
+Nodes (10): apply_job(), get_application_detail(), my_applications(), Application, Session, ranked_candidates(), Serialize application with full applicant profile details, serialize_application() (+2 more)
 
 ### Community 37 - "dependencies"
 Cohesion: 0.13
-Nodes (15): dependencies, lucide-react, @mui/icons-material, @radix-ui/react-checkbox, @radix-ui/react-progress, @radix-ui/react-radio-group, @radix-ui/react-slot, @radix-ui/react-toggle-group (+7 more)
+Nodes (15): dependencies, class-variance-authority, lucide-react, @radix-ui/react-checkbox, @radix-ui/react-progress, @radix-ui/react-radio-group, @radix-ui/react-slot, @radix-ui/react-toggle-group (+7 more)
 
 ### Community 38 - "Frontend/src/app/routes.tsx"
-Cohesion: 0.21
-Nodes (7): App(), JobListingPage(), salary(), RegisterSelectionPage(), router, GET_JOBS, JobType
+Cohesion: 0.13
+Nodes (12): App(), Footer(), SelectionStatus, JobListingPage(), salary(), RegisterSelectionPage(), router, GET_APPLICATION_DETAIL (+4 more)
 
 ### Community 39 - "Frontend/src/app/components/ui/carousel.tsx"
 Cohesion: 0.19
@@ -394,8 +393,8 @@ Cohesion: 0.18
 Nodes (6): DrawerContent(), DrawerDescription(), DrawerFooter(), DrawerHeader(), DrawerOverlay(), DrawerTitle()
 
 ### Community 47 - "src/app/components/ui/select.tsx"
-Cohesion: 0.18
-Nodes (7): SelectContent(), SelectItem(), SelectLabel(), SelectScrollDownButton(), SelectScrollUpButton(), SelectSeparator(), SelectTrigger()
+Cohesion: 0.13
+Nodes (16): Badge(), badgeVariants, Tabs(), TabsContent(), TabsList(), TabsTrigger(), GET_PENDING_COMPANIES, GET_PENDING_JOBS (+8 more)
 
 ### Community 48 - "routes/jobs.py"
 Cohesion: 0.47
@@ -419,7 +418,7 @@ Nodes (9): devDependencies, tailwindcss, @tailwindcss/vite, vite, @vitejs/plugin
 
 ### Community 53 - "routes/auth.py"
 Cohesion: 0.43
-Nodes (6): me(), me_company(), Session, register_company(), register_user(), user_to_dict()
+Nodes (7): require_role(), create_skill(), deactivate_skill(), list_skills(), Session, serialize_skill(), Skill
 
 ### Community 54 - "Frontend/src/app/components/ui/toggle-group.tsx"
 Cohesion: 0.43
@@ -454,8 +453,8 @@ Cohesion: 0.40
 Nodes (5): peerDependenciesMeta, react, react-dom, optional, optional
 
 ### Community 62 - "src/app/components/ui/alert.tsx"
-Cohesion: 0.50
-Nodes (4): Alert(), AlertDescription(), AlertTitle(), alertVariants
+Cohesion: 0.40
+Nodes (3): AccordionContent(), AccordionItem(), AccordionTrigger()
 
 ### Community 63 - "Backend/vercel.json"
 Cohesion: 0.50
@@ -465,25 +464,29 @@ Nodes (3): builds, routes, version
 Cohesion: 0.50
 Nodes (3): builds, rewrites, version
 
+### Community 71 - "class-variance-authority"
+Cohesion: 0.40
+Nodes (3): InputOTP(), InputOTPGroup(), InputOTPSlot()
+
 ## Knowledge Gaps
-- **269 isolated node(s):** `ApplicationStatus`, `ApplicationBasicType`, `RequiredSkillInput`, `JobSearchInput`, `version` (+264 more)
+- **269 isolated node(s):** `ApplicationStatus`, `RequiredSkillInput`, `JobSearchInput`, `version`, `builds` (+264 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **95 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **98 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `cn()` connect `cn` to `Frontend/src/app/components/ui/dropdown-menu.tsx`, `Frontend/src/app/components/ui/sidebar.tsx`, `Frontend/src/app/components/ui/carousel.tsx`, `Frontend/src/app/components/ui/form.tsx`, `Frontend/src/app/components/ui/menubar.tsx`, `Frontend/src/app/components/ui/chart.tsx`, `Frontend/src/app/components/ui/select.tsx`, `Frontend/src/app/components/ui/alert-dialog.tsx`, `Frontend/src/app/components/ui/navigation-menu.tsx`, `Frontend/src/app/pages/ApplicantDashboard.tsx`, `Frontend/src/app/components/ui/utils.ts`, `Frontend/src/app/components/ui/command.tsx`, `Frontend/src/app/components/ui/toggle-group.tsx`, `Frontend/src/app/components/ui/alert.tsx`, `Frontend/src/app/components/ui/context-menu.tsx`?**
-  _High betweenness centrality (0.065) - this node is a cross-community bridge._
-- **Why does `cn()` connect `CLAUDE.md` to `src/app/pages/ApplicantDashboard.tsx`, `src/app/components/ui/context-menu.tsx`, `src/app/components/ui/sidebar.tsx`, `src/app/components/ui/carousel.tsx`, `src/app/components/ui/form.tsx`, `src/app/components/ui/chart.tsx`, `src/app/components/ui/alert-dialog.tsx`, `src/app/components/ui/drawer.tsx`, `src/app/components/ui/select.tsx`, `src/app/components/ui/navigation-menu.tsx`, `src/app/components/ui/utils.ts`, `src/app/components/ui/toggle-group.tsx`, `src/app/components/ui/command.tsx`, `src/app/components/ui/menubar.tsx`, `src/app/components/ui/alert.tsx`?**
-  _High betweenness centrality (0.045) - this node is a cross-community bridge._
-- **Why does `User` connect `User` to `types.py`, `routes/applications.py`, `ApplicationsQuery`, `AuthMutation`, `AdminMutation`, `JobsQuery`, `routes/jobs.py`, `routes/auth.py`, `database.py`, `schema.py`, `routes/admin.py`?**
-  _High betweenness centrality (0.019) - this node is a cross-community bridge._
+- **Why does `cn()` connect `cn` to `Frontend/src/app/components/ui/dropdown-menu.tsx`, `Frontend/src/app/components/ui/sidebar.tsx`, `@mui/icons-material`, `Frontend/src/app/components/ui/carousel.tsx`, `Frontend/src/app/components/ui/form.tsx`, `Frontend/src/app/components/ui/menubar.tsx`, `Frontend/src/app/components/ui/chart.tsx`, `Frontend/src/app/components/ui/select.tsx`, `Frontend/src/app/components/ui/alert-dialog.tsx`, `src/app/components/ui/select.tsx`, `Frontend/src/app/components/ui/navigation-menu.tsx`, `Frontend/src/app/pages/ApplicantDashboard.tsx`, `Frontend/src/app/components/ui/utils.ts`, `Frontend/src/app/components/ui/command.tsx`, `Frontend/src/app/components/ui/toggle-group.tsx`, `Frontend/src/app/components/ui/alert.tsx`, `src/app/components/ui/alert.tsx`, `Frontend/src/app/components/ui/context-menu.tsx`?**
+  _High betweenness centrality (0.064) - this node is a cross-community bridge._
+- **Why does `cn()` connect `CLAUDE.md` to `src/app/pages/ApplicantDashboard.tsx`, `src/app/components/ui/context-menu.tsx`, `src/app/components/ui/sidebar.tsx`, `class-variance-authority`, `src/app/components/ui/carousel.tsx`, `src/app/components/ui/form.tsx`, `src/app/components/ui/chart.tsx`, `src/app/components/ui/alert-dialog.tsx`, `src/app/components/ui/drawer.tsx`, `src/app/components/ui/navigation-menu.tsx`, `src/app/components/ui/utils.ts`, `src/app/components/ui/toggle-group.tsx`, `src/app/components/ui/command.tsx`, `src/app/components/ui/menubar.tsx`?**
+  _High betweenness centrality (0.048) - this node is a cross-community bridge._
+- **Why does `User` connect `User` to `types.py`, `routes/applications.py`, `ApplicationsQuery`, `AuthMutation`, `AdminMutation`, `JobsQuery`, `routes/jobs.py`, `schemas.py`, `database.py`, `schema.py`, `routes/admin.py`?**
+  _High betweenness centrality (0.018) - this node is a cross-community bridge._
 - **Are the 13 inferred relationships involving `User` (e.g. with `AdminMutation` and `AdminQuery`) actually correct?**
   _`User` has 13 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `ApplicationStatus`, `ApplicationBasicType`, `RequiredSkillInput` to the rest of the system?**
+- **What connects `ApplicationStatus`, `RequiredSkillInput`, `JobSearchInput` to the rest of the system?**
   _269 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `CLAUDE.md` be split into smaller, more focused modules?**
-  _Cohesion score 0.05499735589635114 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05004389815627744 - nodes in this community are weakly interconnected._
 - **Should `cn` be split into smaller, more focused modules?**
-  _Cohesion score 0.06015037593984962 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05649717514124294 - nodes in this community are weakly interconnected._
