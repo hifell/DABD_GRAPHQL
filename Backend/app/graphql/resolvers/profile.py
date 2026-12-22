@@ -1,16 +1,22 @@
 import strawberry
+from strawberry.file_uploads import Upload
 from strawberry.types import Info
 from typing import List, Optional
+import os
+import tempfile
 
 from app.graphql.types import (
     ProfileOverviewType, UserSkillType, UserSkillInput, UserSkillResponse,
     ProjectType, ProjectInput, ProjectResponse,
     CertificateType, CertificateInput, CertificateResponse,
     SoftSkillType, SoftSkillInput,
-    CVType, MessageResponse, UserBasicType, Role
+    CVType, CVUploadResponse, MessageResponse, UserBasicType, Role
 )
 from app.database import SessionLocal
 from app.models import User, UserRole, UserSkill, Project, ProjectSkill, Certificate, SoftSkill, CV
+
+CV_UPLOAD_DIR = os.path.join(tempfile.gettempdir(), "uploads", "cv")
+os.makedirs(CV_UPLOAD_DIR, exist_ok=True)
 
 
 def get_current_user(info: Info) -> User | None:
@@ -373,5 +379,45 @@ class ProfileMutation:
             db.commit()
 
             return MessageResponse(message="Soft skill berhasil ditambahkan")
+        finally:
+            db.close()
+
+    @strawberry.mutation
+    async def upload_cv(self, info: Info, file: Upload) -> CVUploadResponse:
+        user = require_user_role(info)
+
+        if file.content_type != "application/pdf":
+            raise Exception("CV wajib PDF")
+
+        content = await file.read()
+        if len(content) > 5 * 1024 * 1024:
+            raise Exception("Ukuran CV maksimal 5MB")
+        if not content.startswith(b"%PDF"):
+            raise Exception("Isi file bukan PDF yang valid")
+
+        safe_name = os.path.basename(file.filename or "cv.pdf")
+        safe_name = "".join(ch for ch in safe_name if ch.isalnum() or ch in "._-") or "cv.pdf"
+        local_path = os.path.join(CV_UPLOAD_DIR, f"user_{user.id}_{safe_name}")
+        with open(local_path, "wb") as f:
+            f.write(content)
+
+        public_path = f"/uploads/cv/user_{user.id}_{safe_name}"
+
+        db = SessionLocal()
+        try:
+            existing = db.query(CV).filter(CV.user_id == user.id).first()
+            if existing:
+                existing.file_path = public_path
+            else:
+                existing = CV(user_id=user.id, file_path=public_path)
+                db.add(existing)
+            db.commit()
+            db.refresh(existing)
+
+            return CVUploadResponse(
+                message="CV berhasil diupload",
+                file_path=public_path,
+                uploaded_at=existing.uploaded_at.isoformat(),
+            )
         finally:
             db.close()

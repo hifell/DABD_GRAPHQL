@@ -153,6 +153,13 @@ class CertificateType:
 
 
 @strawberry.type
+class CVUploadResponse:
+    message: str
+    file_path: str
+    uploaded_at: str
+
+
+@strawberry.type
 class ProfileOverviewType:
     user: "UserBasicType"
     skills: List[UserSkillType]

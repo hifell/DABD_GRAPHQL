@@ -1,6 +1,10 @@
 import { Client, cacheExchange, fetchExchange, gql } from '@urql/core';
 
-export const GRAPHQL_URL = import.meta.env.VITE_GRAPHQL_URL || import.meta.env.VITE_API_URL + '/graphql' || "https://kerjo-le-platform-kmtdzqcpl-evanhauzal-6126s-projects.vercel.app/graphql";
+export const GRAPHQL_URL =
+  import.meta.env.VITE_GRAPHQL_URL ||
+  (import.meta.env.VITE_API_URL
+    ? `${import.meta.env.VITE_API_URL}/graphql`
+    : "https://kerjo-le-platform-kmtdzqcpl-evanhauzal-6126s-projects.vercel.app/graphql");
 
 export const client = new Client({
   url: GRAPHQL_URL,
@@ -680,6 +684,16 @@ export const VERIFY_USER = gql`
   }
 `;
 
+export const UPLOAD_CV = gql`
+  mutation UploadCv($file: Upload!) {
+    uploadCv(file: $file) {
+      message
+      filePath
+      uploadedAt
+    }
+  }
+`;
+
 // Helper functions
 export async function graphqlRequest<T>(query: any, variables?: any): Promise<T> {
   const result = await client.query(query, variables).toPromise();
@@ -705,6 +719,48 @@ export async function graphqlMutation<T>(mutation: any, variables?: any): Promis
   }
 
   return result.data as T;
+}
+
+// Upload file memakai spec multipart GraphQL (operations + map + file)
+export type CvUploadResponse = {
+  uploadCv: {
+    message: string;
+    filePath: string;
+    uploadedAt: string;
+  };
+};
+
+const UPLOAD_CV_QUERY = `mutation UploadCv($file: Upload!) { uploadCv(file: $file) { message filePath uploadedAt } }`;
+
+export async function uploadCvFile(file: File): Promise<CvUploadResponse> {
+  const form = new FormData();
+  form.append(
+    "operations",
+    JSON.stringify({
+      query: UPLOAD_CV_QUERY,
+      variables: { file: null },
+      operationName: "UploadCv",
+    })
+  );
+  form.append("map", JSON.stringify({ "0": ["variables.file"] }));
+  form.append("0", file);
+
+  const token = getToken();
+  const response = await fetch(GRAPHQL_URL, {
+    method: "POST",
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+    body: form,
+  });
+
+  const payload = await response.json();
+  if (payload.errors?.length) {
+    throw new Error(payload.errors[0].message);
+  }
+  if (!response.ok) {
+    throw new Error("Upload gagal");
+  }
+
+  return payload.data as CvUploadResponse;
 }
 
 // Auth helpers

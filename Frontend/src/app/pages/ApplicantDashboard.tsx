@@ -19,6 +19,7 @@ import {
   GET_MY_APPLICATIONS,
   graphqlRequest,
   graphqlMutation,
+  uploadCvFile,
 } from "../services/graphql";
 import {
   Briefcase,
@@ -386,22 +387,10 @@ export default function ApplicantDashboard() {
 
     try {
       setUploadingCv(true);
-      // Note: CV upload via GraphQL multipart not implemented yet
-      // Using REST endpoint directly for file uploads
-      const formData = new FormData();
-      formData.append("file", cvFile);
-      const token = sessionStorage.getItem("kerjole_token");
-      const API_URL = import.meta.env.VITE_API_URL || "https://kerjo-le-platform-kmtdzqcpl-evanhauzal-6126s-projects.vercel.app";
-      const res = await fetch(`${API_URL}/profile/cv`, {
-        method: "POST",
-        headers: { Authorization: `Bearer ${token}` },
-        body: formData,
-      });
-      if (!res.ok) throw new Error("Upload failed");
-      const result = await res.json();
+      const result = await uploadCvFile(cvFile);
       setCvData({
-        file_path: result.file_path,
-        uploaded_at: new Date().toISOString()
+        file_path: result.uploadCv.filePath,
+        uploaded_at: result.uploadCv.uploadedAt,
       });
       setCvSuccess("CV berhasil diupload");
       setCvFile(null);
