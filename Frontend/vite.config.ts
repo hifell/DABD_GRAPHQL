@@ -31,6 +31,14 @@ export default defineConfig({
     },
   },
 
+  // Local dev: arahkan /graphql dan /uploads ke backend FastAPI
+  server: {
+    proxy: {
+      '/graphql': { target: 'http://127.0.0.1:8010', changeOrigin: true },
+      '/uploads': { target: 'http://127.0.0.1:8010', changeOrigin: true },
+    },
+  },
+
   // File types to support raw imports. Never add .css, .tsx, or .ts files to this.
   assetsInclude: ['**/*.svg', '**/*.csv'],
 })

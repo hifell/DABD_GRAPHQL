@@ -20,6 +20,7 @@ import {
   graphqlRequest,
   graphqlMutation,
   uploadCvFile,
+  API_BASE_URL,
 } from "../services/graphql";
 import {
   Briefcase,
@@ -917,7 +918,7 @@ export default function ApplicantDashboard() {
                           Terakhir diunggah: {formatDate(cvData.uploaded_at)}
                         </p>
                         <a
-                          href={`${import.meta.env.VITE_API_URL}${cvData.file_path}`}
+                          href={`${API_BASE_URL}${cvData.file_path}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-[var(--coral)] text-sm font-semibold hover:underline inline-block mt-2"

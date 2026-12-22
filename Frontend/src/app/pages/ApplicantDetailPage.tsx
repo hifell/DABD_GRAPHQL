@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useParams, useNavigate } from "react-router";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import { GET_APPLICATION_DETAIL, UPDATE_APPLICATION_STATUS, graphqlRequest, graphqlMutation } from "../services/graphql";
+import { GET_APPLICATION_DETAIL, UPDATE_APPLICATION_STATUS, graphqlRequest, graphqlMutation, API_BASE_URL } from "../services/graphql";
 import { User, Mail, FileText, CheckCircle2, XCircle } from "lucide-react";
 
 export default function ApplicantDetailPage() {
@@ -213,7 +213,7 @@ export default function ApplicantDetailPage() {
                     <div className="flex-1">
                       <p className="font-semibold text-gray-800">Dokumen CV Pelamar</p>
                       <a
-                        href={`${import.meta.env.VITE_API_URL}${applicant.cvPath}`}
+                        href={`${API_BASE_URL}${applicant.cvPath}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-[var(--coral)] text-sm hover:underline font-medium inline-block mt-1"

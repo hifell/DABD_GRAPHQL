@@ -1,10 +1,11 @@
 import { Client, cacheExchange, fetchExchange, gql } from '@urql/core';
 
+// Kosong = same-origin (path relatif), dipakai di deployment Vercel.
+export const API_BASE_URL = import.meta.env.VITE_API_URL || "";
+
 export const GRAPHQL_URL =
   import.meta.env.VITE_GRAPHQL_URL ||
-  (import.meta.env.VITE_API_URL
-    ? `${import.meta.env.VITE_API_URL}/graphql`
-    : "https://kerjo-le-platform-kmtdzqcpl-evanhauzal-6126s-projects.vercel.app/graphql");
+  (API_BASE_URL ? `${API_BASE_URL}/graphql` : "/graphql");
 
 export const client = new Client({
   url: GRAPHQL_URL,
